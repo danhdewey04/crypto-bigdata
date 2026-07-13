@@ -8,20 +8,22 @@ packages = [
 
 # Khởi tạo Spark với cấu hình Iceberg & MinIO
 spark = SparkSession.builder \
-    .appName("BatchLayer_Aggregate_Iceberg") \
-    .config("spark.driver.bindAddress", "127.0.0.1") \
-    .config("spark.driver.host", "127.0.0.1") \
-    .config("spark.executor.extraJavaOptions", "-Djava.net.preferIPv4Stack=true") \
-    .config("spark.jars.packages", ",".join(packages)) \
-    .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
+    .appName("BatchLayer_Iceberg") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.5.2,org.apache.hadoop:hadoop-aws:3.3.4,org.postgresql:postgresql:42.6.0") \
     .config("spark.sql.catalog.local", "org.apache.iceberg.spark.SparkCatalog") \
-    .config("spark.sql.catalog.local.type", "hadoop") \
+    .config("spark.sql.catalog.local.type", "jdbc") \
+    .config("spark.sql.catalog.local.uri", "jdbc:postgresql://127.0.0.1:5432/iceberg_db") \
+    .config("spark.sql.catalog.local.jdbc.user", "admin") \
+    .config("spark.sql.catalog.local.jdbc.password", "password") \
     .config("spark.sql.catalog.local.warehouse", "s3a://crypto-lakehouse/iceberg-data") \
     .config("spark.hadoop.fs.s3a.endpoint", "http://127.0.0.1:9000") \
     .config("spark.hadoop.fs.s3a.access.key", "minioadmin") \
     .config("spark.hadoop.fs.s3a.secret.key", "abcd@1234") \
     .config("spark.hadoop.fs.s3a.path.style.access", "true") \
     .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem") \
+    .config("spark.driver.host", "127.0.0.1") \
+    .config("spark.driver.bindAddress", "0.0.0.0") \
+    .config("spark.sql.catalog.local.jdbc.schema-version", "V1") \
     .getOrCreate()
 
 def run_batch_job():

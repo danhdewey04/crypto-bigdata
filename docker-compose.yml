@@ -79,3 +79,16 @@ services:
       - ./trino-etc:/etc/trino/catalog
     networks:
       - crypto-net
+
+  #6. PostgreSQL: Metadata Store
+  iceberg-metastore:
+    image: postgres:14-alpine
+    container_name: iceberg-metastore
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=iceberg_db
+    ports:
+      - "5432:5432"
+    networks:
+      - crypto-net

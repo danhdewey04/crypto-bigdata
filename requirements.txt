@@ -1,6 +1,8 @@
-kafka-python==2.0.2
+kafka-python-ng
 websockets
 pyspark
 redis
-influxdb-client
-openjdk-17-jdk 
+influxdb-client 
+fastapi
+uvicorn
+trino[sqlalchemy]

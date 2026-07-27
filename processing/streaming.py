@@ -10,8 +10,8 @@ KAFKA_BROKER = "127.0.0.1:9092"
 KEYDB_HOST = "127.0.0.1"
 KEYDB_PORT = 6380
 INFLUX_URL = "http://127.0.0.1:8086"
-INFLUX_TOKEN = "BtkIFnzTWQyi1OFrpNgZDLY7N-16cBz_bay-CJkQVLXTD8pN2Qr5moT_KbkKf8Cf9IpGJqFjUEXL0RJzj6X1Xw=="
-INFLUX_ORG = "c647b8bd14e6ae32"
+INFLUX_TOKEN = "tCH47K_IJ_v3mfkIVsgqPqbME2nckixbklz-xwn3m4BpdVGLoB_fVqQ5Hj4BwtLIQyf9ryDoN1XluSAoQr5RkA=="
+INFLUX_ORG = "2ac10f61e3fcece7"
 INFLUX_BUCKET = "crypto_bucket" 
 
 # 1. Cấu hình Spark gộp chung Kafka, Iceberg, Postgres và MinIO
